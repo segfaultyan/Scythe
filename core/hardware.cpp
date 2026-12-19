@@ -12,3 +12,7 @@ std::optional<int> Control::readIntFile(const std::string& path) const {
     }
     return value;
 }
+
+std::optional<int> Control::readBatteryPercent() const{
+    return readIntFile("/sys/class/power_supply/BAT1");
+}
